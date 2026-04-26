@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Treaty & Steel - AI Board Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="map-column" aria-label="游戏地图">
+        <div class="map-frame">
+          <div class="map-toolbar">
+            <div>
+              <p class="eyebrow">AI STRATEGY BOARD</p>
+              <h1>条约与钢铁</h1>
+            </div>
+            <div class="turn-badge" id="turnBadge">Spring 1901 Orders</div>
+          </div>
+
+          <svg
+            id="board"
+            class="board"
+            viewBox="0 0 1100 820"
+            role="img"
+            aria-label="条约与钢铁战略地图"
+          ></svg>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="控制面板">
+        <section class="panel-block hero-block">
+          <p class="eyebrow">LOCAL HOTSEAT + AI</p>
+          <h2>TREATY & STEEL</h2>
+          <p class="subtle">原创复古战略桌游。你控制一个势力，其他势力由 AI 同时下令。</p>
+        </section>
+
+        <section class="panel-block setup-block">
+          <label for="powerSelect">玩家势力</label>
+          <div class="inline-controls">
+            <select id="powerSelect"></select>
+            <button id="newGameBtn" class="secondary-button" type="button">新开局</button>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <p class="section-label">当前势力</p>
+          <div class="current-power">
+            <span id="currentPowerMarker" class="power-marker"></span>
+            <strong id="currentPowerName">Albion</strong>
+          </div>
+          <div class="score-strip" id="scoreStrip"></div>
+        </section>
+
+        <section class="panel-block selected-block">
+          <p class="section-label">选中单位</p>
+          <div id="selectedPanel" class="selected-panel subtle">点击你的单位查看可用命令。</div>
+        </section>
+
+        <section class="panel-block orders-block">
+          <div class="panel-heading">
+            <p class="section-label">草拟命令</p>
+            <button id="autoHoldBtn" class="ghost-button" type="button">未下令驻守</button>
+          </div>
+          <div id="draftList" class="draft-list"></div>
+        </section>
+
+        <section class="panel-block diplomacy-block">
+          <p class="section-label">外交电报</p>
+          <div class="diplomacy-grid" id="diplomacyTargets"></div>
+          <div class="message-row">
+            <select id="messageSelect" aria-label="外交消息">
+              <option value="truce">提议本回合互不进攻</option>
+              <option value="border">要求对方远离边境</option>
+              <option value="pressure">威胁将发动惩罚性进攻</option>
+            </select>
+            <button id="sendMessageBtn" class="secondary-button" type="button">发送</button>
+          </div>
+          <p id="diplomacyStatus" class="subtle small-text">AI 会根据外交态度略微调整目标优先级。</p>
+        </section>
+
+        <section class="panel-block log-block">
+          <p class="section-label">战报</p>
+          <div id="logList" class="log-list"></div>
+        </section>
+
+        <section class="action-row">
+          <button id="resolveBtn" class="primary-button" type="button">提交并结算</button>
+          <button id="rulesBtn" class="secondary-button" type="button">规则</button>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="rulesDialog" class="rules-dialog">
+      <form method="dialog">
+        <h2>快速规则</h2>
+        <p>
+          每回合你为自己的单位下达命令，AI 会为其他势力同时下令。单位可以驻守、移动、
+          支援驻守，或支援一次进攻。
+        </p>
+        <ul>
+          <li>陆军不能进入海域，舰队不能进入内陆，海岸两者都可以进入。</li>
+          <li>多个单位进攻同一地区时，力量最高且没有并列者获胜。</li>
+          <li>支援会让目标命令力量 +1，但支援单位被敌人攻击时支援会被切断。</li>
+          <li>秋季结束时，站在补给点上的单位会夺取该补给点。</li>
+          <li>冬季会自动增援或裁军。先控制 16 个补给点的势力获胜。</li>
+        </ul>
+        <button class="primary-button" type="submit">明白了</button>
+      </form>
+    </dialog>
+
+    <script src="game.js"></script>
+  </body>
+</html>
